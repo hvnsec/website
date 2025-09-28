@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Al-Khutba | Plantvictus</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #0b0b0b;
+    color: #e0e0e0;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;     
+    min-height: 100vh;
+}
+
+header {
+    background-color: #1a1a1a;
+    padding: 20px;
+    text-align: center;
+    font-size: 32px;
+    font-weight: bold;
+    color: #00ff66;
+    letter-spacing: 2px;
+    box-shadow: 0 4px 12px rgba(0, 255, 102, 0.1);
+}
+
+.menu-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 35px;
+    height: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    z-index: 1001;
+}
+
+.menu-btn span {
+    height: 4px;
+    background: #00ff66;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 250px;
+    height: 100%;
+    background: #0f0f0f;
+    box-shadow: -4px 0 12px rgba(0, 255, 102, 0.2);
+    padding: 60px 20px;
+    transition: transform 0.3s ease;
+    transform: translateX(100%);
+    z-index: 1000;
+}
+
+.sidebar.active {
+    transform: translateX(0);
+}
+
+.sidebar a {
+    display: block;
+    margin: 15px 0;
+    font-size: 18px;
+    color: #00ff66;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.sidebar a:hover {
+    color: #00cc52;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+    padding: 30px;
+    margin-top: 20px;
+}
+
+.audio-card {
+    background: #141414;
+    border-radius: 12px;
+    padding: 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(0, 255, 102, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+}
+
+.audio-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 25px rgba(0, 255, 102, 0.3);
+}
+
+.audio-card h3 {
+    color: #00ff66;
+    font-size: 18px;
+}
+
+.player-container {
+    display: none;
+    padding: 40px;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: #141414;
+    border-radius: 16px;
+    box-shadow: 0 4px 25px rgba(0, 255, 102, 0.3);
+}
+
+audio {
+    width: 100%;
+    outline: none;
+    border-radius: 12px;
+    background: #1a1a1a;
+    box-shadow: 0 4px 15px rgba(0, 255, 102, 0.2);
+}
+
+.back-btn {
+    display: inline-block;
+    padding: 12px 25px;
+    background: #333;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-bottom: 20px;
+    transition: background 0.3s ease;
+}
+
+.back-btn:hover {
+    background: #00ff66;
+    color: #111;
+}
+
+footer {
+    background-color: #1a1a1a;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 -4px 10px rgba(0, 255, 102, 0.1);
+    color: #00ff66;
+    margin-top: auto; 
+}
+
+.recommendations {
+    margin-top: 20px;
+}
+
+.recommended-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.recommended-card {
+    background: #222;
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.recommended-card:hover {
+    background: #444;
+}
+
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="logo2.png" alt="Al-Khutba Logo" style="height: 60px; margin-bottom: 3px;">
+</header>
+
+<div class="menu-btn" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+<div class="sidebar" id="sidebar">
+    <a href="index.html">🏠 Back to Home</a>
+    <a href="website.html">🎶 Al-Khutba</a>
+    <a href="thugarchive.html">🔥 Thug Media Archive</a>
+    <a href="thugedits.html">🥶 Thug Edits</a>
+    <a href="recruitment.html">🪖 Recruitment</a>
+</div>
+
+<div class="gallery" id="gallery">
+    <div class="audio-card" 
+         data-src="https://cdn.discordapp.com/attachments/1342565230814826527/1421093399498457088/Mecreants_De_Lhumanite.mp3?ex=68d7c7dd&is=68d6765d&hm=47e1c84f325f1e65bf86bf6bc3d1c4abee47d93152f9aae1f14e8b810c2c21d4&" 
+         data-title="Mécréants De L'humanité | Disbelievers of Humanity">
+        <h3>Mécréants De L'humanité | Disbelievers of Humanity</h3>
+    </div>
+
+    <div class="audio-card" 
+         data-src="https://cdn.discordapp.com/attachments/1342565230814826527/1421093399091478558/Aynmahala.mp3?ex=68d7c7dc&is=68d6765c&hm=ab39c08345ea7fb6360ef4042d49939f43172252c0e41ee7482d008c434839f1&" 
+         data-title="اينما حل اليهود | Wherever the Jews might be">
+        <h3>اينما حل اليهود | Wherever the Jews might be</h3>
+    </div>
+
+    <div class="audio-card" 
+         data-src="https://cdn.discordapp.com/attachments/1342565230814826527/1421098691221127259/a045ba6126f336cb.mp3?ex=68d7ccca&is=68d67b4a&hm=a2d24b43bcbecc7ba6e91c88e26f50aa0eb600d4e27e595eae26b977ca4a6aca&" 
+         data-title="ارمي على صهيون | Shoot at Zion">
+        <h3>ارمي على صهيون | Shoot at Zion</h3>
+    </div>
+</div>
+
+<div class="player-container" id="player">
+    <button onclick="backToGallery()" class="back-btn">⬅ Back</button>
+    <h2 id="audioTitle">Track Title</h2>
+    <audio id="audioPlayer" controls></audio>
+
+    <div class="player-container" id="player">
+    <button onclick="backToGallery()" class="back-btn">⬅ Back</button>
+    <h2 id="audioTitle">Track Title</h2>
+    <audio id="audioPlayer" controls></audio>
+
+    <div class="recommendations">
+        <h3>Recommended</h3>
+        <div class="recommended-list" id="recommendedList"></div>
+    </div>
+</div>
+
+</div>
+
+<footer>© Virtual Army of Al-Qassam ھ1447</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById("sidebar").classList.toggle("active");
+}
+
+document.querySelectorAll('.audio-card').forEach(card => {
+    card.addEventListener('click', () => {
+        const src = card.dataset.src;
+        const title = card.dataset.title;
+        openPlayer(src, title);
+    });
+});
+
+function openPlayer(src, title) {
+    document.getElementById('gallery').style.display = 'none';
+    document.getElementById('player').style.display = 'flex';
+    document.getElementById('audioPlayer').src = src;
+    document.getElementById('audioTitle').innerText = title;
+    document.getElementById('audioPlayer').play();
+}
+
+function backToGallery() {
+    document.getElementById('player').style.display = 'none';
+    document.getElementById('gallery').style.display = 'grid';
+    document.getElementById('audioPlayer').pause();
+}
+</script>
+
+</body>
+</html>

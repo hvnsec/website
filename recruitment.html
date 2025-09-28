@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>VAA Recruitment</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #111;
+            color: #FFD700;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            align-items: center;
+            padding: 30px;
+        }
+        header {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 40px;
+            text-align: center;
+            color: #FFD700;
+            letter-spacing: 2px;
+        }
+        .recruitment-links {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin-bottom: 40px;
+            width: 100%;
+            max-width: 400px;
+        }
+        .recruitment-links a {
+            display: block;
+            text-align: center;
+            padding: 20px;
+            font-size: 22px;
+            font-weight: bold;
+            color: #111;
+            background-color: #FFD700;
+            border-radius: 12px;
+            text-decoration: none;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+        .recruitment-links a:hover {
+            background-color: #e6c200;
+            transform: scale(1.05);
+        }
+        .description {
+            max-width: 700px;
+            text-align: center;
+            font-size: 18px;
+            line-height: 1.6;
+            margin-top: 20px;
+        }
+        footer {
+            margin-top: auto;
+            text-align: center;
+            padding: 20px;
+            color: #FFD700;
+        }
+        .menu-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 35px;
+    height: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    z-index: 1001;
+}
+
+.menu-btn span {
+    height: 4px;
+    background: #FFD700;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    right: -250px;
+    width: 250px;
+    height: 100%;
+    background: #111;
+    box-shadow: -4px 0 12px rgba(0, 255, 255, 0.2);
+    padding: 60px 20px;
+    transition: right 0.3s ease;
+    z-index: 1000;
+}
+
+.sidebar.active {
+    right: 0;
+}
+
+.sidebar a {
+    display: block;
+    margin: 15px 0;
+    font-size: 18px;
+    color: #FFD700;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.sidebar a:hover {
+    color: #ffe030;
+}
+</style>
+</head>
+
+<body>
+    <div class="menu-btn" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+<div class="sidebar" id="sidebar">
+    <a href="index.html">🏠 Home</a>
+    <a href="website.html">🎶 Al-Khutba</a>
+    <a href="thugarchive.html">🔥 Thug Media Archive</a>
+    <a href="thugedits.html">🥶 Thug Edits</a>
+    <a href="recruitment.html">🪖 Recruitment</a>
+</div>
+
+</body>
+<script>
+
+function toggleMenu() {
+    document.getElementById("sidebar").classList.toggle("active");
+}
+</script>
+<body>
+    <header>
+        <img src="logo3.png" alt="VAA Logo" style="height: 100px; margin-bottom: 3px;">
+    </header>
+
+    <div class="recruitment-links">
+        <a href="https://discord.gg/cuxqunf6q9" target="_blank">Join our Discord Recruitment</a>
+    </div>
+
+    <div class="description">
+        <p>
+            VAA (Virtual Army of Al-Qassam) is a community focused on thugging, operation, domination, and wide control.
+            We welcome 'Mujahideen' who want to help, thug, and find a way to clean social media from the parasites. Joining
+            our recruitment channel is the first step to becoming a part of our mission and engaging with our cause.
+        </p>
+    </div>
+
+    <footer>&copy; VAA ھ1447 </footer>
+</body>
+
+</html>

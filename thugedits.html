@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Thug Edits | Video Archive</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #111;
+            color: #eee;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        header {
+            background-color: #222;
+            padding: 20px;
+            text-align: center;
+            font-size: 36px;
+            font-weight: bold;
+            color: #9b59b6;
+            letter-spacing: 2px;
+            box-shadow: 0 4px 12px rgba(155, 89, 182, 0.2);
+        }
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 30px;
+        }
+        .video-card {
+            flex: 1 1 300px;
+            max-width: 300px;
+            background: #1b1b1b;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            padding: 20px;
+            box-shadow: 0 4px 20px rgba(155, 89, 182, 0.25);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+        }
+        .video-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 25px rgba(155, 89, 182, 0.35);
+        }
+        .video-card h3 {
+            color: #9b59b6;
+            margin-bottom: 10px;
+        }
+        .player-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px;
+            max-width: 900px;
+            margin: 20px auto;
+            background-color: #1b1b1b;
+            border-radius: 16px;
+            box-shadow: 0 4px 25px rgba(155, 89, 182, 0.35);
+        }
+        video {
+            width: 100%;
+            max-width: 800px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(155, 89, 182, 0.25);
+        }
+        .download-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 25px;
+            background: #9b59b6;
+            color: #111;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .download-btn:hover {
+            background: #8e44ad;
+        }
+        footer {
+            background-color: #222;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 -4px 10px rgba(155, 89, 182, 0.2);
+        }
+        .menu-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 35px;
+            height: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+            z-index: 1001;
+        }
+        .menu-btn span {
+            height: 4px;
+            background: #9b59b6;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+        .sidebar {
+            position: fixed;
+            top: 0;
+            right: -250px;
+            width: 250px;
+            height: 100%;
+            background: #111;
+            box-shadow: -4px 0 12px rgba(155, 89, 182, 0.3);
+            padding: 60px 20px;
+            transition: right 0.3s ease;
+            z-index: 1000;
+        }
+        .sidebar.active { right: 0; }
+        .sidebar a {
+            display: block;
+            margin: 15px 0;
+            font-size: 18px;
+            color: #9b59b6;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .sidebar a:hover { color: #8e44ad; }
+    </style>
+</head>
+
+<body>
+<div class="menu-btn" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+<div class="sidebar" id="sidebar">
+    <a href="index.html">🏠 Home</a>
+    <a href="website.html">🎶 Al-Khutba</a>
+    <a href="thugarchive.html">🔥 Thug Media Archive</a>
+    <a href="thugedits.html">🥶 Thug Edits</a>
+    <a href="recruitment.html">🪖 Recruitment</a>
+</div>
+
+<script>
+function toggleMenu() { document.getElementById("sidebar").classList.toggle("active"); }
+</script>
+
+<header>Thug Edits</header>
+
+<div class="player-container">
+    <video id="videoPlayer" controls>
+        <source src="https://cdn.discordapp.com/attachments/1342565230814826527/1421776002438402068/-5824907823088410619.mov?ex=68da4396&is=68d8f216&hm=86ac13366c216666dff75bcd49a1968480e4a5f465d6496e0eebde7403e7405c&" type="video/mp4">
+        Your browser does not support HTML5 video.
+    </video>
+    <a id="downloadLink" class="download-btn" download>Download Video</a>
+</div>
+
+<div class="gallery">
+    <div class="video-card" data-src="https://cdn.discordapp.com/attachments/1342565230814826527/1421776002438402068/-5824907823088410619.mov?ex=68da4396&is=68d8f216&hm=86ac13366c216666dff75bcd49a1968480e4a5f465d6496e0eebde7403e7405c&" data-title="Placeholder Video 1">
+        <h3>Shoot your local Jew</h3>
+        <p>Used in every thug by PRD and VAA</p>
+    </div>
+    <div class="video-card" data-src="https://cdn.discordapp.com/attachments/1342565230814826527/1421775708870672484/hathteanananteanet_1.mp4?ex=68da4350&is=68d8f1d0&hm=24823cee1e10f813996b29446bfd9a67ef518959dc8cef0ec63b3625199d9dd1&" data-title="Placeholder Video 2">
+        <h3>Me when I see a Turk</h3>
+        <p>Used in most thugs by PRD and VAA</p>
+    </div>
+    <div class="video-card" data-src="https://cdn.discordapp.com/attachments/1342565230814826527/1421775709403086898/IMG_6778.mp4?ex=68da4350&is=68d8f1d0&hm=a15d34b493e5b509b3f8127f62cf132ee4df33d8af47392356f2e656c3fb5786&" data-title="Placeholder Video 3">
+        <h3>ISIS Edit (Wagner- Shtil)</h3>
+        <p>Usually paired with "Me when I see a Turk"</p>
+    </div>
+    <div class="video-card" data-src="https://cdn.discordapp.com/attachments/1342565230814826527/1421775708186738798/SnapTik_App_7303088771401141522-HD.mov?ex=68da4350&is=68d8f1d0&hm=d97b52a20ed1551e97772ac2f5cbbf2c669dc832105c84498e9dc0d866f7cd34&" data-title="Placeholder Video 3">
+        <h3>French Barber Edit (R7z0T)</h3>
+        <p>Later addition to the thugs, used sometimes</p>
+    </div>
+
+
+    <div class="video-card" data-src="https://cdn.discordapp.com/attachments/1342565230814826527/1421775707440418866/document_5845712229457991416.mp4?ex=68da434f&is=68d8f1cf&hm=0e724423f795d54951a7d7f4dda44eda910a7836d9ff54ded09bba1ce735b901&" data-title="Placeholder Video 1">
+        <h3>ISIS Gore Edit 1</h3>
+        <p>Used commonly in gore thugs done by PRD and VAA</p>
+    </div>
+    <div class="video-card" data-src="https://cdn.discordapp.com/attachments/1342565230814826527/1421775706899091516/document_5942651986380855304.mp4?ex=68da434f&is=68d8f1cf&hm=585e5651f46258125c647f8e767438ac8505d1dd13f9de78da16522ce2bd77e8&" data-title="Placeholder Video 2">
+        <h3>ISIS Gore Edit 2 ($uicideboy$)</h3>
+        <p>Used less in gore thugs</p>
+    </div>
+    <div class="video-card" data-src="https://cdn.discordapp.com/attachments/1342565230814826527/1421776001884487780/2_5377640152304734426.mov?ex=68da4396&is=68d8f216&hm=f6d9aa6216f617117a565894a8511dba7d572d8e2a1ce75a79b2eb90fe854d19&" data-title="Placeholder Video 3">
+        <h3>Hamas Edit 1 (@ZACCARIA)</h3>
+        <p>Was commonly used in past VAA thugs</p>
+    </div>
+    <div class="video-card" data-src="https://cdn.discordapp.com/attachments/1342565230814826527/1421776010289873017/1716415842673141.mov?ex=68da4398&is=68d8f218&hm=d55e8970781280b255f8045545ebbc10b945498e0c02abc5ed921dfb13d02934&" data-title="Placeholder Video 3">
+        <h3>Hamas Edit 2 (@ZACCARIA)</h3>
+        <p>First edit to be used in VAA thugs, later usage went down</p>
+    </div>
+
+
+    <div class="video-card" data-src="https://cdn.discordapp.com/attachments/1342565230814826527/1421776002899640380/Hamas4.mp4?ex=68da4396&is=68d8f216&hm=bbd519eaca3cf344b7d4ade230ac41fd696dc7fe690753c3f799b7dc987a2f7b&" data-title="Placeholder Video 1">
+        <h3>Son of Al-Qassam</h3>
+        <p>Second video to be used in VAA thugs, later stopped being used</p>
+    </div>
+    <div class="video-card" data-src="https://cdn.discordapp.com/attachments/1342565230814826527/1421781222618693653/GoreEdit3.mp4?ex=68da4872&is=68d8f6f2&hm=3f02fb6027ea41be5b12301771116aa513e3d3bf9084820f58585742361454ea&" data-title="Placeholder Video 2">
+        <h3>Hamas Gore Edit</h3>
+        <p>Used to be one of the most common edits in VAA thugs, not used anymore</p>
+    </div>
+    <div class="video-card" data-src="https://cdn.discordapp.com/attachments/1342565230814826527/1421776004078244052/17282329441003397.mp4?ex=68da4396&is=68d8f216&hm=586bd40806fb37b321d0e76637d149405b5e061fc3ca4e03af4fd2513a7c784e&" data-title="Placeholder Video 3">
+        <h3>Palestine Edit</h3>
+        <p>Another edit which was common in VAA thugs and was discontinued</p>
+    </div>
+    <div class="video-card" data-src="https://cdn.discordapp.com/attachments/1342565230814826527/1421776011233853440/RDT_20230127_175840_1.mov?ex=68da4398&is=68d8f218&hm=9272876b580d1ef8c42619c09cc748aaa553ca6c395b706db6f541c3c01ab6c3&" data-title="Placeholder Video 3">
+        <h3>Hamas, I have two sides</h3>
+        <p>Wasn't very commonly used, nor did it last long before being discontinued</p>
+    </div>
+
+
+    <div class="video-card" data-src="https://cdn.discordapp.com/attachments/1342565230814826527/1421776001133973544/hamasgore.mp4?ex=68da4395&is=68d8f215&hm=8dec27f21ce34336cd688283dfd53b1890e37fdc669d0d8754ca711f15d46859&" data-title="Placeholder Video 1">
+        <h3>Hamas Edit 3 (@SALAFI.PS)</h3>
+        <p>Was common in VAA thugs, discontinued shortly after</p>
+    </div>
+    <div class="video-card" data-src="https://cdn.discordapp.com/attachments/1342565230814826527/1421776000475201547/VID_20250405_135452_789-10.mp4?ex=68da4395&is=68d8f215&hm=affd560782c10d6c43410114f486f249a95cd2aa8c18eabf0f8dd561a059522d&" data-title="Placeholder Video 2">
+        <h3>Hamas Edit 4</h3>
+        <p>Didn't live long enough to be 'commonly' used in thugs</p>
+    </div>
+    <div class="video-card" data-src="https://cdn.discordapp.com/attachments/1342565230814826527/1421775705284280501/VID_20250806_162638_463.mp4?ex=68da434f&is=68d8f1cf&hm=28887cf086b2d632a90f627ac94783b729d04e97473ad911f4c1071900374c23&" data-title="Placeholder Video 3">
+        <h3>Tokyo Drift</h3>
+        <p>Another new addition to thugs, used sometimes</p>
+    </div>
+    <div class="video-card" data-src="https://cdn.discordapp.com/attachments/1342565230814826527/1421775705900847156/video_2025-08-22_21-54-39.mov?ex=68da434f&is=68d8f1cf&hm=54d06875a5309518dbdacb2ce243274aeeacd9842467b46dff8e91324f18aba5&" data-title="Placeholder Video 3">
+        <h3>Abu Nur As-Shami Edit (R7z0T)</h3>
+        <p>Also a new addition, also used sometimes</p>
+    </div>
+</div>
+
+<footer>&copy;Thug Edits ھ1447</footer>
+
+<script>
+const player = document.getElementById('videoPlayer');
+const download = document.getElementById('downloadLink');
+
+function updateDownload() {
+    const currentSrc = player.currentSrc;
+    download.href = currentSrc;
+}
+
+document.querySelectorAll('.video-card').forEach(card => {
+    card.addEventListener('click', () => {
+        const src = card.dataset.src;
+        player.src = src;
+        player.play();
+        updateDownload();
+    });
+});
+
+player.addEventListener('loadeddata', updateDownload);
+</script>
+
+</body>
+</html>
